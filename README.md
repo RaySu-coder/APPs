@@ -34,9 +34,9 @@ cd terabox-apps-intro
 
 2. ブラウザで開く:
 ```bash
-open Yeeflow_APPs_intro.html
+open Terabox_APPs_intro.html
 # または
-open -a "Google Chrome" Yeeflow_APPs_intro.html
+open -a "Google Chrome" Terabox_APPs_intro.html
 ```
 
 ### GitHub Pages で公開
@@ -44,7 +44,7 @@ open -a "Google Chrome" Yeeflow_APPs_intro.html
 1. リポジトリの Settings → Pages へ移動
 2. Source で `main` ブランチを選択
 3. Save をクリック
-4. 数分後、`https://YOUR_USERNAME.github.io/terabox-apps-intro/Yeeflow_APPs_intro.html` でアクセス可能
+4. 数分後、`https://RaySu-coder.github.io/APPs/Terabox_APPs_intro.html` でアクセス可能
 
 ## 🎮 操作方法
 
@@ -58,7 +58,7 @@ open -a "Google Chrome" Yeeflow_APPs_intro.html
 
 ```
 .
-├── Yeeflow_APPs_intro.html    # メインHTMLファイル
+├── Terabox_APPs_intro.html    # メインHTMLファイル
 ├── assets/
 │   └── images/                # アプリケーションのスクリーンショット
 │       ├── AI CRM.png
