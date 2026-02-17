@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terabox APPs 紹介 — ローコード業務アプリケーションプラットフォーム | Terabox Inc.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+JP:wght@100..900&family=Noto+Sans+SC:wght@100..900&display=swap');
+
+        html,
+        body {
+            font-family: 'Inter', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+            background-color: #f8faff;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: auto;
+        }
+
+        #presentation-container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            box-sizing: border-box;
+            position: relative;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+            transition: opacity 0.4s ease-in-out;
+            padding-bottom: var(--slide-bottom-padding, 140px);
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        header.slide.active {
+            justify-content: center;
+        }
+
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        .reveal-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        #navigation {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-top: 1px solid #e5e7eb;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+            backdrop-filter: blur(20px);
+        }
+
+        :root {
+            --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        #progress-bar {
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .toc-link {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .app-card {
+            background: white;
+            border-radius: 1rem;
+            border: 2px solid #e5e7eb;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .app-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6;
+        }
+
+        .app-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        @media (max-width: 768px) {
+            .app-image {
+                height: 180px;
+            }
+
+            .copyright-text {
+                font-size: 0.7rem;
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <div id="presentation-container">
+
+        <!-- Slide 1: Title -->
+        <header class="slide bg-gradient-to-br from-slate-900 via-indigo-900 to-purple-900 text-white">
+            <div class="max-w-6xl mx-auto px-6 py-20 text-center">
+                <div class="mb-8 inline-block border border-white/30 rounded-full px-6 py-2 bg-white/10 backdrop-blur-sm">
+                    <p class="text-sm md:text-base font-medium tracking-wide">
+                        <span class="font-bold">Terabox Inc. テラボックス株式会社</span>
+                    </p>
+                </div>
+
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-6">Terabox APPs 紹介</h1>
+                <p class="text-xl md:text-3xl font-light opacity-90">ローコードで業務プロセスをデジタル化</p>
+                <p class="text-lg mt-8 opacity-80">コード不要で構築できる業務アプリケーション集</p>
+
+                <div class="mt-10 flex flex-wrap justify-center gap-3 text-sm">
+                    <span class="pill">作成日：2026年2月17日</span>
+                    <span class="pill">版：1.0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Slide 2: Table of Contents -->
+        <section class="slide bg-white">
+            <div class="max-w-6xl mx-auto px-6 py-16 w-full">
+                <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600">CONTENTS</p>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2">目次</h2>
+                <p class="mt-4 text-lg text-gray-600">番号をクリックすると、該当のAPPへ直接ジャンプできます。</p>
+
+                <div class="mt-10 grid md:grid-cols-2 gap-6">
+                    <div class="p-6 rounded-2xl border bg-gradient-to-br from-blue-50 to-indigo-50">
+                        <h3 class="text-xl font-bold mb-4">💼 ビジネス管理系 APP</h3>
+                        <ol class="space-y-2 text-lg">
+                            <li><a class="toc-link" href="#" data-goto="2">📊 AI CRM — AI顧客関係管理</a></li>
+                            <li><a class="toc-link" href="#" data-goto="3">💰 CRM Filemaker — FileMaker版CRM</a></li>
+                            <li><a class="toc-link" href="#" data-goto="4">📈 Sales Forecast — 販売予測</a></li>
+                            <li><a class="toc-link" href="#" data-goto="5">🛒 Sales Management — 販売管理</a></li>
+                            <li><a class="toc-link" href="#" data-goto="6">💵 Purchase Budget — 購買予算管理</a></li>
+                        </ol>
+                    </div>
+
+                    <div class="p-6 rounded-2xl border bg-gradient-to-br from-emerald-50 to-green-50">
+                        <h3 class="text-xl font-bold mb-4">🏢 業務運営系 APP</h3>
+                        <ol class="space-y-2 text-lg">
+                            <li><a class="toc-link" href="#" data-goto="7">✅ Checkin — ホテル事前チェックイン</a></li>
+                            <li><a class="toc-link" href="#" data-goto="8">👥 HR — 人事管理システム</a></li>
+                            <li><a class="toc-link" href="#" data-goto="9">📋 Project Management — プロジェクト管理</a></li>
+                            <li><a class="toc-link" href="#" data-goto="10">📝 SOP — 標準作業手順書管理</a></li>
+                            <li><a class="toc-link" href="#" data-goto="11">🎪 Children Club — 児童クラブ管理</a></li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-6 rounded-2xl bg-indigo-50 border border-indigo-100">
+                    <h3 class="text-xl font-bold">操作方法</h3>
+                    <p class="mt-2 text-gray-700">→ / ← キーまたはスペースで次/前のスライドへ移動できます</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: AI CRM -->
+        <section class="slide bg-gradient-to-br from-white to-blue-50">
+            <div class="max-w-6xl mx-auto px-6 py-16 w-full">
+                <p class="text-sm font-semibold uppercase tracking-widest text-blue-600">APP 01</p>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2">📊 AI CRM</h2>
+                <p class="mt-4 text-xl text-gray-600">AI搭載の次世代顧客関係管理システム</p>
+
+                <div class="mt-10 grid md:grid-cols-2 gap-8 items-start">
+                    <div>
+                        <img src="assets/images/AI CRM.png" alt="AI CRM" class="w-full rounded-2xl shadow-lg border-2 border-blue-100">
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-2xl bg-white border-2 border-blue-100">
+                            <h3 class="text-xl font-bold text-blue-700 mb-3">🎯 主要機能</h3>
+                            <ul class="space-y-2 text-gray-800">
+                                <li class="reveal-item">• <strong>AI顧客分析</strong> - 購買パターンの自動識別</li>
+                                <li class="reveal-item">• <strong>予測リード管理</strong> - 成約確率のAI予測</li>
+                                <li class="reveal-item">• <strong>自動レポート生成</strong> - 営業実績の可視化</li>
+                                <li class="reveal-item">• <strong>スマートフォロー</strong> - 最適なタイミングで顧客接触提案</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-blue-50 border border-blue-200">
+                            <h3 class="text-xl font-bold text-blue-700 mb-3">✨ 導入効果</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-blue-600">+35%</div>
+                                    <div class="text-sm text-gray-600">成約率向上</div>
+                                </div>
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-emerald-600">-50%</div>
+                                    <div class="text-sm text-gray-600">管理工数削減</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+                            <p class="font-bold">💡 適用シーン</p>
+                            <p class="mt-2">営業チーム、カスタマーサクセス、マーケティング部門</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: CRM Filemaker -->
+        <section class="slide bg-gradient-to-br from-white to-purple-50">
+            <div class="max-w-6xl mx-auto px-6 py-16 w-full">
+                <p class="text-sm font-semibold uppercase tracking-widest text-purple-600">APP 02</p>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2">💰 CRM Filemaker</h2>
+                <p class="mt-4 text-xl text-gray-600">FileMaker・MS Access からクラウド移行CRM</p>
+
+                <div class="mt-10 grid md:grid-cols-2 gap-8 items-start">
+                    <div>
+                        <img src="assets/images/CRM Filemaker.png" alt="CRM Filemaker" class="w-full rounded-2xl shadow-lg border-2 border-purple-100">
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-2xl bg-white border-2 border-purple-100">
+                            <h3 class="text-xl font-bold text-purple-700 mb-3">🎯 主要機能</h3>
+                            <ul class="space-y-2 text-gray-800">
+                                <li class="reveal-item">• <strong>FileMaker移行対応</strong> - 既存環境からスムーズに移行</li>
+                                <li class="reveal-item">• <strong>MS Access クラウド化</strong> - ローカルDBをオンライン化</li>
+                                <li class="reveal-item">• <strong>データ統合</strong> - 複数チャネルの顧客情報を一元管理</li>
+                                <li class="reveal-item">• <strong>マルチデバイス対応</strong> - PC・タブレット・スマホで利用可能</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-purple-50 border border-purple-200">
+                            <h3 class="text-xl font-bold text-purple-700 mb-3">✨ 導入効果</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-purple-600">100%</div>
+                                    <div class="text-sm text-gray-600">クラウド対応</div>
+                                </div>
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-emerald-600">-60%</div>
+                                    <div class="text-sm text-gray-600">保守コスト削減</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                            <p class="font-bold">💡 適用シーン</p>
+                            <p class="mt-2">FileMaker環境からの移行、MS Accessのクラウド化、レガシーシステムの刷新</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Sales Forecast -->
+        <section class="slide bg-gradient-to-br from-white to-emerald-50">
+            <div class="max-w-6xl mx-auto px-6 py-16 w-full">
+                <p class="text-sm font-semibold uppercase tracking-widest text-emerald-600">APP 03</p>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2">📈 Sales Forecast</h2>
+                <p class="mt-4 text-xl text-gray-600">AI駆動の高精度販売予測システム</p>
+
+                <div class="mt-10 grid md:grid-cols-2 gap-8 items-start">
+                    <div>
+                        <img src="assets/images/Salesforcast.png" alt="Sales Forecast" class="w-full rounded-2xl shadow-lg border-2 border-emerald-100">
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-2xl bg-white border-2 border-emerald-100">
+                            <h3 class="text-xl font-bold text-emerald-700 mb-3">🎯 主要機能</h3>
+                            <ul class="space-y-2 text-gray-800">
+                                <li class="reveal-item">• <strong>AIトレンド分析</strong> - 過去データから未来を予測</li>
+                                <li class="reveal-item">• <strong>季節性考慮</strong> - 時期要因を自動反映</li>
+                                <li class="reveal-item">• <strong>複数シナリオ</strong> - 楽観/標準/悲観の3パターン予測</li>
+                                <li class="reveal-item">• <strong>在庫最適化連携</strong> - 需要予測に基づく発注提案</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200">
+                            <h3 class="text-xl font-bold text-emerald-700 mb-3">✨ 導入効果</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-emerald-600">90%+</div>
+                                    <div class="text-sm text-gray-600">予測精度</div>
+                                </div>
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-blue-600">-30%</div>
+                                    <div class="text-sm text-gray-600">在庫コスト削減</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600 text-white">
+                            <p class="font-bold">💡 適用シーン</p>
+                            <p class="mt-2">製造業、小売業、卸売業、需要変動が激しい業種</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Sales Management (1) -->
+        <section class="slide bg-gradient-to-br from-white to-orange-50">
+            <div class="max-w-6xl mx-auto px-6 py-16 w-full">
+                <p class="text-sm font-semibold uppercase tracking-widest text-orange-600">APP 04</p>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2">🛒 Sales Management</h2>
+                <p class="mt-4 text-xl text-gray-600">包括的な販売業務管理プラットフォーム</p>
+
+                <div class="mt-10 grid md:grid-cols-2 gap-8 items-start">
+                    <div>
+                        <img src="assets/images/salesmanagement-1.png" alt="Sales Management - 見積・受注管理" class="w-full rounded-2xl shadow-lg border-2 border-orange-100">
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-2xl bg-white border-2 border-orange-100">
+                            <h3 class="text-xl font-bold text-orange-700 mb-3">🎯 主要機能（パート1）</h3>
+                            <ul class="space-y-2 text-gray-800">
+                                <li class="reveal-item">• <strong>見積書作成</strong> - テンプレートから素早く作成</li>
+                                <li class="reveal-item">• <strong>受注管理</strong> - 案件ステータスのリアルタイム追跡</li>
+                                <li class="reveal-item">• <strong>承認ワークフロー</strong> - 多段階承認の自動化</li>
+                                <li class="reveal-item">• <strong>顧客別売上分析</strong> - ABC分析で優良顧客を特定</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-orange-50 border border-orange-200">
+                            <h3 class="text-xl font-bold text-orange-700 mb-3">✨ 導入効果</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-orange-600">-60%</div>
+                                    <div class="text-sm text-gray-600">見積作成時間</div>
+                                </div>
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-emerald-600">100%</div>
+                                    <div class="text-sm text-gray-600">案件可視化</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-gradient-to-r from-orange-600 to-red-600 text-white">
+                            <p class="font-bold">💡 適用シーン</p>
+                            <p class="mt-2">B2B営業、製造業、商社、サービス業</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Sales Management (2) -->
+        <section class="slide bg-gradient-to-br from-white to-red-50">
+            <div class="max-w-6xl mx-auto px-6 py-16 w-full">
+                <p class="text-sm font-semibold uppercase tracking-widest text-red-600">APP 04 (続き)</p>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2">🛒 Sales Management</h2>
+                <p class="mt-4 text-xl text-gray-600">請求・在庫連携機能</p>
+
+                <div class="mt-10 grid md:grid-cols-2 gap-8 items-start">
+                    <div>
+                        <img src="assets/images/salesmanagement-2.png" alt="Sales Management - 請求・在庫管理" class="w-full rounded-2xl shadow-lg border-2 border-red-100">
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-2xl bg-white border-2 border-red-100">
+                            <h3 class="text-xl font-bold text-red-700 mb-3">🎯 主要機能（パート2）</h3>
+                            <ul class="space-y-2 text-gray-800">
+                                <li class="reveal-item">• <strong>請求書発行</strong> - 受注データから自動生成</li>
+                                <li class="reveal-item">• <strong>入金管理</strong> - 未収金の自動アラート</li>
+                                <li class="reveal-item">• <strong>在庫連動</strong> - 販売時の在庫自動引当</li>
+                                <li class="reveal-item">• <strong>売上レポート</strong> - 多角的な分析ダッシュボード</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-red-50 border border-red-200">
+                            <h3 class="text-xl font-bold text-red-700 mb-3">✨ 統合効果</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-red-600">-70%</div>
+                                    <div class="text-sm text-gray-600">事務処理時間</div>
+                                </div>
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-emerald-600">-90%</div>
+                                    <div class="text-sm text-gray-600">入力ミス削減</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-gradient-to-r from-red-600 to-pink-600 text-white">
+                            <p class="font-bold">🔗 システム連携</p>
+                            <p class="mt-2">会計システム、ERPシステム、倉庫管理システムとシームレス連携</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Purchase Budget -->
+        <section class="slide bg-gradient-to-br from-white to-indigo-50">
+            <div class="max-w-6xl mx-auto px-6 py-16 w-full">
+                <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600">APP 05</p>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2">💵 Purchase Budget</h2>
+                <p class="mt-4 text-xl text-gray-600">購買予算管理・承認システム</p>
+
+                <div class="mt-10 grid md:grid-cols-2 gap-8 items-start">
+                    <div>
+                        <img src="assets/images/purchasebudget.png" alt="Purchase Budget" class="w-full rounded-2xl shadow-lg border-2 border-indigo-100">
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-2xl bg-white border-2 border-indigo-100">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3">🎯 主要機能</h3>
+                            <ul class="space-y-2 text-gray-800">
+                                <li class="reveal-item">• <strong>予算設定</strong> - 部門・プロジェクト別の予算割当</li>
+                                <li class="reveal-item">• <strong>購買申請</strong> - モバイルからも簡単申請</li>
+                                <li class="reveal-item">• <strong>多段階承認</strong> - 金額に応じた柔軟な承認ルート</li>
+                                <li class="reveal-item">• <strong>予算残高管理</strong> - リアルタイムで残高を確認</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-indigo-50 border border-indigo-200">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3">✨ 導入効果</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-indigo-600">-80%</div>
+                                    <div class="text-sm text-gray-600">承認時間短縮</div>
+                                </div>
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-emerald-600">100%</div>
+                                    <div class="text-sm text-gray-600">予算超過防止</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
+                            <p class="font-bold">💡 適用シーン</p>
+                            <p class="mt-2">経理部門、購買部門、プロジェクトマネージャー、中小企業の予算統制</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9: Checkin -->
+        <section class="slide bg-gradient-to-br from-white to-cyan-50">
+            <div class="max-w-6xl mx-auto px-6 py-16 w-full">
+                <p class="text-sm font-semibold uppercase tracking-widest text-cyan-600">APP 06</p>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2">✅ Checkin</h2>
+                <p class="mt-4 text-xl text-gray-600">ホテル事前チェックイン・外部情報収集システム</p>
+
+                <div class="mt-10 grid md:grid-cols-2 gap-8 items-start">
+                    <div>
+                        <img src="assets/images/Checkin.png" alt="Checkin" class="w-full rounded-2xl shadow-lg border-2 border-cyan-100">
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-2xl bg-white border-2 border-cyan-100">
+                            <h3 class="text-xl font-bold text-cyan-700 mb-3">🎯 主要機能</h3>
+                            <ul class="space-y-2 text-gray-800">
+                                <li class="reveal-item">• <strong>事前情報登録</strong> - ホテル宿泊者が事前に情報を入力</li>
+                                <li class="reveal-item">• <strong>無アカウント収集</strong> - 外部ユーザーからの情報を簡単収集</li>
+                                <li class="reveal-item">• <strong>RPA自動印刷</strong> - チェックイン書類を自動生成・印刷</li>
+                                <li class="reveal-item">• <strong>シームレス連携</strong> - ホテル管理システムとの自動連携</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-cyan-50 border border-cyan-200">
+                            <h3 class="text-xl font-bold text-cyan-700 mb-3">✨ 導入効果</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-cyan-600">-80%</div>
+                                    <div class="text-sm text-gray-600">受付時間短縮</div>
+                                </div>
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-emerald-600">-95%</div>
+                                    <div class="text-sm text-gray-600">入力ミス削減</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 text-white">
+                            <p class="font-bold">💡 適用シーン</p>
+                            <p class="mt-2">ホテル・旅館、イベント受付、外部アンケート収集、予約管理</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: HR -->
+        <section class="slide bg-gradient-to-br from-white to-pink-50">
+            <div class="max-w-6xl mx-auto px-6 py-16 w-full">
+                <p class="text-sm font-semibold uppercase tracking-widest text-pink-600">APP 07</p>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2">👥 HR</h2>
+                <p class="mt-4 text-xl text-gray-600">包括的人事管理システム</p>
+
+                <div class="mt-10 grid md:grid-cols-2 gap-8 items-start">
+                    <div>
+                        <img src="assets/images/HR.png" alt="HR System" class="w-full rounded-2xl shadow-lg border-2 border-pink-100">
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-2xl bg-white border-2 border-pink-100">
+                            <h3 class="text-xl font-bold text-pink-700 mb-3">🎯 主要機能</h3>
+                            <ul class="space-y-2 text-gray-800">
+                                <li class="reveal-item">• <strong>従業員データベース</strong> - 全社員情報の一元管理</li>
+                                <li class="reveal-item">• <strong>採用管理</strong> - 応募から内定までの進捗追跡</li>
+                                <li class="reveal-item">• <strong>評価制度</strong> - 目標設定・評価・フィードバック</li>
+                                <li class="reveal-item">• <strong>研修管理</strong> - スキル開発プログラムの追跡</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-pink-50 border border-pink-200">
+                            <h3 class="text-xl font-bold text-pink-700 mb-3">✨ 導入効果</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-pink-600">-60%</div>
+                                    <div class="text-sm text-gray-600">HR業務時間削減</div>
+                                </div>
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-emerald-600">+40%</div>
+                                    <div class="text-sm text-gray-600">従業員満足度向上</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-gradient-to-r from-pink-600 to-rose-600 text-white">
+                            <p class="font-bold">💡 適用シーン</p>
+                            <p class="mt-2">人事部門、採用担当者、管理職、中小企業から大企業まで</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 11: Project Management -->
+        <section class="slide bg-gradient-to-br from-white to-teal-50">
+            <div class="max-w-6xl mx-auto px-6 py-16 w-full">
+                <p class="text-sm font-semibold uppercase tracking-widest text-teal-600">APP 08</p>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2">📋 Project Management</h2>
+                <p class="mt-4 text-xl text-gray-600">チーム協業型プロジェクト管理</p>
+
+                <div class="mt-10 grid md:grid-cols-2 gap-8 items-start">
+                    <div>
+                        <img src="assets/images/Projectmanagement.png" alt="Project Management" class="w-full rounded-2xl shadow-lg border-2 border-teal-100">
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-2xl bg-white border-2 border-teal-100">
+                            <h3 class="text-xl font-bold text-teal-700 mb-3">🎯 主要機能</h3>
+                            <ul class="space-y-2 text-gray-800">
+                                <li class="reveal-item">• <strong>ガントチャート</strong> - 視覚的なスケジュール管理</li>
+                                <li class="reveal-item">• <strong>タスク割当</strong> - メンバーへの作業分配と進捗追跡</li>
+                                <li class="reveal-item">• <strong>マイルストーン</strong> - 重要な節目の設定と通知</li>
+                                <li class="reveal-item">• <strong>リソース管理</strong> - 人員・予算の最適配分</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-teal-50 border border-teal-200">
+                            <h3 class="text-xl font-bold text-teal-700 mb-3">✨ 導入効果</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-teal-600">+30%</div>
+                                    <div class="text-sm text-gray-600">納期遵守率向上</div>
+                                </div>
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-emerald-600">-50%</div>
+                                    <div class="text-sm text-gray-600">会議時間削減</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-gradient-to-r from-teal-600 to-cyan-600 text-white">
+                            <p class="font-bold">💡 適用シーン</p>
+                            <p class="mt-2">IT開発、建設、イベント企画、マーケティングキャンペーン</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 12: SOP -->
+        <section class="slide bg-gradient-to-br from-white to-amber-50">
+            <div class="max-w-6xl mx-auto px-6 py-16 w-full">
+                <p class="text-sm font-semibold uppercase tracking-widest text-amber-600">APP 09</p>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2">📝 SOP</h2>
+                <p class="mt-4 text-xl text-gray-600">標準作業手順書管理システム</p>
+
+                <div class="mt-10 grid md:grid-cols-2 gap-8 items-start">
+                    <div>
+                        <img src="assets/images/SOP.png" alt="SOP System" class="w-full rounded-2xl shadow-lg border-2 border-amber-100">
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-2xl bg-white border-2 border-amber-100">
+                            <h3 class="text-xl font-bold text-amber-700 mb-3">🎯 主要機能</h3>
+                            <ul class="space-y-2 text-gray-800">
+                                <li class="reveal-item">• <strong>手順書作成</strong> - テンプレートからステップバイステップで作成</li>
+                                <li class="reveal-item">• <strong>バージョン管理</strong> - 改訂履歴の完全追跡</li>
+                                <li class="reveal-item">• <strong>承認ワークフロー</strong> - 作成・レビュー・承認の自動化</li>
+                                <li class="reveal-item">• <strong>検索機能</strong> - キーワードやタグで素早く検索</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-amber-50 border border-amber-200">
+                            <h3 class="text-xl font-bold text-amber-700 mb-3">✨ 導入効果</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-amber-600">-70%</div>
+                                    <div class="text-sm text-gray-600">教育訓練時間</div>
+                                </div>
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-emerald-600">-85%</div>
+                                    <div class="text-sm text-gray-600">作業ミス削減</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-600 to-orange-600 text-white">
+                            <p class="font-bold">💡 適用シーン</p>
+                            <p class="mt-2">製造業、飲食業、医療機関、品質管理部門、ISO認証取得企業</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13: Children Club -->
+        <section class="slide bg-gradient-to-br from-white to-green-50">
+            <div class="max-w-6xl mx-auto px-6 py-16 w-full">
+                <p class="text-sm font-semibold uppercase tracking-widest text-green-600">APP 10</p>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2">🎪 Children Club</h2>
+                <p class="mt-4 text-xl text-gray-600">児童クラブ・学童保育管理システム</p>
+
+                <div class="mt-10 grid md:grid-cols-2 gap-8 items-start">
+                    <div>
+                        <img src="assets/images/Children Club.png" alt="Children Club" class="w-full rounded-2xl shadow-lg border-2 border-green-100">
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-2xl bg-white border-2 border-green-100">
+                            <h3 class="text-xl font-bold text-green-700 mb-3">🎯 主要機能</h3>
+                            <ul class="space-y-2 text-gray-800">
+                                <li class="reveal-item">• <strong>入退室管理</strong> - ICカードによる登下校記録</li>
+                                <li class="reveal-item">• <strong>保護者連絡</strong> - 写真共有・お知らせ配信</li>
+                                <li class="reveal-item">• <strong>出欠管理</strong> - 予定・実績の一元管理</li>
+                                <li class="reveal-item">• <strong>請求管理</strong> - 月謝・延長料金の自動計算</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-green-50 border border-green-200">
+                            <h3 class="text-xl font-bold text-green-700 mb-3">✨ 導入効果</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-green-600">-80%</div>
+                                    <div class="text-sm text-gray-600">事務作業削減</div>
+                                </div>
+                                <div class="reveal-item">
+                                    <div class="text-3xl font-bold text-blue-600">+95%</div>
+                                    <div class="text-sm text-gray-600">保護者満足度</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-gradient-to-r from-green-600 to-emerald-600 text-white">
+                            <p class="font-bold">💡 適用シーン</p>
+                            <p class="mt-2">学童保育、児童館、放課後教室、民間学童クラブ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 14: Call to Action -->
+        <section class="slide bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 text-white">
+            <div class="max-w-5xl mx-auto px-6 py-20 w-full">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-6">🚀 業務改善から始めませんか？</h2>
+                    <p class="text-xl md:text-2xl font-light opacity-90 max-w-3xl mx-auto">
+                        まず改善したい業務ポイントを特定し、<br>
+                        業務データを連携・統合して基盤を構築。<br>
+                        その後、AIで業務効率を飛躍的に向上させます。
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mb-16">
+                    <div class="p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 transform hover:scale-105 transition-all">
+                        <div class="text-4xl mb-4 text-center">📊</div>
+                        <h3 class="text-xl font-bold mb-3 text-center">STEP 1</h3>
+                        <p class="text-center opacity-90">業務課題の特定<br><span class="text-sm">改善ポイントを明確化</span></p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 transform hover:scale-105 transition-all">
+                        <div class="text-4xl mb-4 text-center">�</div>
+                        <h3 class="text-xl font-bold mb-3 text-center">STEP 2</h3>
+                        <p class="text-center opacity-90">データ連携基盤<br><span class="text-sm">業務データを統合</span></p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 transform hover:scale-105 transition-all">
+                        <div class="text-4xl mb-4 text-center">🤖</div>
+                        <h3 class="text-xl font-bold mb-3 text-center">STEP 3</h3>
+                        <p class="text-center opacity-90">AI活用で倍速化<br><span class="text-sm">生産性を劇的に向上</span></p>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md rounded-3xl p-10 border border-white/20 max-w-3xl mx-auto">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl md:text-3xl font-bold mb-4">💡 Teraboxがサポートします</h3>
+                        <p class="text-lg opacity-90">
+                            お客様の業務に合わせた最適なデータ基盤を構築し、<br>
+                            AI活用で競争力を高めるお手伝いをいたします。
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="text-center p-4 bg-white/10 rounded-xl">
+                            <div class="text-3xl font-bold text-yellow-300 mb-2">最大 80%</div>
+                            <div class="text-sm opacity-90">開発コスト削減</div>
+                        </div>
+                        <div class="text-center p-4 bg-white/10 rounded-xl">
+                            <div class="text-3xl font-bold text-green-300 mb-2">2-6ヶ月</div>
+                            <div class="text-sm opacity-90">平均導入期間</div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <a href="mailto:sales@terabox.jp"
+                            class="inline-block px-10 py-4 bg-white text-indigo-600 font-bold text-lg rounded-full hover:bg-gray-100 transition-all transform hover:scale-105 shadow-2xl mb-4">
+                            📧 sales@terabox.jp へお問い合わせ
+                        </a>
+                        <p class="text-sm opacity-70 mt-4">
+                            まずは現状の業務課題をお聞かせください。<br>
+                            最適なソリューションをご提案いたします。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navigation">
+        <div id="progress-bar"></div>
+        <div class="flex items-center justify-between p-4 max-w-6xl mx-auto">
+            <div class="flex items-center gap-4">
+                <span class="text-sm font-semibold text-gray-700">スライド <span
+                        id="current-slide">1</span> / <span id="total-slides">14</span></span>
+            </div>
+            <div class="flex gap-2 items-center">
+                <button id="prev-btn"
+                    class="px-6 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">前へ</button>
+                <button id="next-btn"
+                    class="px-6 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">次へ</button>
+                <button id="toc-btn"
+                    class="px-4 py-2 rounded-lg bg-white/10 text-gray-800 hover:bg-white/20 transition ml-2">目次へ</button>
+            </div>
+            <div class="copyright-text text-xs text-gray-500">© 2026 Terabox Inc. — All rights reserved.</div>
+        </div>
+    </nav>
+
+    <script>
+        // Presentation State
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const currentSlideEl = document.getElementById('current-slide');
+        const totalSlidesEl = document.getElementById('total-slides');
+
+        // Layout helpers
+        function updateSlideBottomPadding() {
+            const nav = document.getElementById('navigation');
+            if (!nav) return;
+
+            const extra = 48;
+            const navHeight = nav.getBoundingClientRect().height || 0;
+            const safeInset = parseFloat(
+                getComputedStyle(document.documentElement)
+                    .getPropertyValue('--safe-area-inset-bottom')
+            ) || 0;
+
+            document.documentElement.style.setProperty(
+                '--slide-bottom-padding',
+                `${Math.ceil(navHeight + safeInset + extra + window.devicePixelRatio)}px`
+            );
+        }
+
+        // Initialize
+        totalSlidesEl.textContent = totalSlides;
+        showSlide(0);
+
+        updateSlideBottomPadding();
+        window.addEventListener('resize', updateSlideBottomPadding);
+        setTimeout(updateSlideBottomPadding, 250);
+
+        // Navigation Functions
+        function showSlide(index) {
+            if (index < 0 || index >= totalSlides) return;
+
+            slides.forEach(s => s.classList.remove('active'));
+            slides[index].classList.add('active');
+            currentSlideIndex = index;
+            currentSlideEl.textContent = index + 1;
+
+            progressBar.style.width = ((index + 1) / totalSlides * 100) + '%';
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === totalSlides - 1;
+
+            slides[index].scrollTop = 0;
+            
+            setTimeout(() => {
+                const revealItems = slides[index].querySelectorAll('.reveal-item');
+                revealItems.forEach((item, i) => {
+                    setTimeout(() => item.classList.add('visible'), i * 100);
+                });
+            }, 100);
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < totalSlides - 1) {
+                showSlide(currentSlideIndex + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                showSlide(currentSlideIndex - 1);
+            }
+        }
+
+        // Event Listeners
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+        
+        const tocBtnEl = document.getElementById('toc-btn');
+        if (tocBtnEl) {
+            tocBtnEl.addEventListener('click', (e) => {
+                e.preventDefault();
+                showSlide(1);
+            });
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        // TOC Links
+        document.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetSlide = parseInt(link.dataset.goto);
+                if (!isNaN(targetSlide)) {
+                    showSlide(targetSlide);
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
